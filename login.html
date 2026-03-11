@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyza Bet Giriş</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#0b1b18,#081311);
+}
+
+.container {
+    background: rgba(0,0,0,0.7);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #00ff9f, 0 0 70px #00ff9f inset;
+    text-align:center;
+}
+
+.container h2 {
+    color:#00ff9f;
+    margin-bottom:30px;
+    text-shadow: 0 0 10px #00ff9f;
+}
+
+.input-field {
+    margin-bottom: 20px;
+}
+
+.input-field input {
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    border-radius:30px;
+    background:#142925;
+    color:#00ff9f;
+    font-size:16px;
+    outline:none;
+    box-shadow: 0 0 10px #00ff9f;
+}
+
+.input-field input::placeholder {
+    color:#00ff9f;
+    opacity:0.7;
+}
+
+.login-btn {
+    padding:12px 35px;
+    border:none;
+    border-radius:30px;
+    background:#00ff9f;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px #00ff9f,0 0 25px #00ff9f;
+}
+
+.login-btn:hover {
+    background:#00cc85;
+    box-shadow:0 0 35px #00ff9f,0 0 55px #00ff9f;
+    transform: scale(1.05);
+}
+
+#message {
+    margin-top:15px;
+    color:#ff4d4d;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Beyza Bet Giriş</h2>
+<div class="input-field">
+<input type="text" id="username" placeholder="Username">
+</div>
+<div class="input-field">
+<input type="password" id="password" placeholder="Password">
+</div>
+<button class="login-btn" onclick="login()">Login</button>
+<p id="message"></p>
+</div>
+
+<script>
+function login() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    const msg = document.getElementById('message');
+
+    if(user === 'admin' && pass === '1234'){
+        msg.style.color = '#00ff9f';
+        msg.innerText = 'Giriş Başarılı! Yönlendiriliyorsunuz...';
+        setTimeout(()=>{window.location.href='index.html';}, 1500);
+    } else {
+        msg.innerText = 'Kullanıcı adı veya şifre yanlış!';
+    }
+}
+</script>
+
+</body>
+</html>
